@@ -1,0 +1,594 @@
+@media screen {
+  .app {
+    --bg: #030303;
+    --fg: #fafafa;
+    --surface: #101010;
+    --muted: #ababab;
+    --line: #ffffff28;
+    --accent: var(--fg) !important;
+    --pop: var(--fg);
+    --mint: var(--fg);
+    --heading: "Inter Variable", sans-serif;
+    --margin: 7.3vw;
+    --top: 88px;
+  }
+  .app.day {
+    --bg: #fcfcfc;
+    --fg: #070707;
+    --surface: #fff;
+    --muted: #525252;
+    --line: #0003;
+  }
+  .app .field,
+  .dust {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+  .field {
+    mix-blend-mode: screen;
+  }
+  .day .field {
+    filter: invert(1);
+    mix-blend-mode: multiply;
+  }
+  .dust {
+    z-index: 200;
+  }
+  @media (pointer: fine) {
+    .app:has(.dust),
+    .app:has(.dust) :is(button, a) {
+      cursor: none;
+    }
+  }
+  .app
+    :is(
+      .page,
+      footer,
+      .editor,
+      .assistant,
+      .panel,
+      dialog,
+      .effect,
+      .banner,
+      .card
+    ) {
+    filter: grayscale(1);
+  }
+  .app .page {
+    background: transparent;
+  }
+  header {
+    height: var(--top);
+    padding: 0 5.4vw;
+    background: var(--glass);
+    border: 0;
+  }
+  .logo,
+  .strip button,
+  .eyebrow {
+    display: flex;
+    align-items: center;
+  }
+  .logo {
+    font-size: 22px;
+    letter-spacing: -0.065em;
+  }
+  .day .emblem img {
+    filter: invert();
+  }
+  .logo span {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  nav {
+    gap: 2.45vw;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  nav button[aria-current]:after {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    margin: auto;
+    bottom: 1px;
+    box-shadow: none;
+  }
+  .navend .icon {
+    background: none;
+    border: 0;
+  }
+  .navend .icon svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 1.6;
+  }
+  .app .btn,
+  .dock button {
+    border: 1px solid var(--line);
+    box-shadow: none;
+    border-radius: 30px;
+    background: var(--glass);
+    color: var(--fg);
+  }
+  .app .btn:hover,
+  .dock button:hover {
+    border-color: var(--fg);
+    box-shadow: none;
+  }
+  .app .talk {
+    padding: 11px 20px;
+    font-size: 14px;
+    gap: 14px;
+  }
+  .app:not(.pro) #Home {
+    min-height: max(100svh, 720px);
+    padding: calc(var(--top) + 45px) var(--margin) 122px;
+    background: none;
+    display: flex;
+    align-items: center;
+  }
+  .intro {
+    width: 48%;
+    pointer-events: auto;
+  }
+  .eyebrow,
+  .strip button {
+    font: 500 12px var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+    gap: 14px;
+  }
+  .eyebrow i {
+    width: 36px;
+    height: 1px;
+    background: currentColor;
+  }
+  .intro h1 {
+    font-size: clamp(86px, min(9.75vw, 16.7vh), 188px);
+    line-height: 1.01;
+    letter-spacing: -0.075em;
+    font-weight: 600;
+    margin: 26px 0 28px -0.055em;
+  }
+  .intro h1 span {
+    color: #777;
+    background: none;
+  }
+  .app .intro p {
+    color: var(--muted);
+    font-size: clamp(16px, 1.26vw, 21px);
+    max-width: 26em;
+    line-height: 1.65;
+    margin: 0 0 32px;
+    letter-spacing: -0.015em;
+  }
+  .actions {
+    gap: 14px;
+  }
+  .app .actions .btn {
+    font-size: 14px;
+    min-height: 52px;
+    padding: 15px 23px;
+    gap: 15px;
+    font-weight: 550;
+  }
+  .app .btn.primary {
+    background: var(--fg);
+    color: var(--bg) !important;
+  }
+  .app .btn.primary:hover {
+    filter: brightness(0.86);
+  }
+  .actions .btn svg {
+    color: inherit;
+  }
+  .stage {
+    position: absolute;
+    right: 1vw;
+    top: calc(var(--top) + 1.5%);
+    height: calc(100% - var(--top) - 106px);
+    width: 54vw;
+  }
+  .strip {
+    position: absolute;
+    bottom: 38px;
+    left: 5.4vw;
+    right: 5.4vw;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+  .strip button {
+    font-size: 11px;
+    letter-spacing: 0.095em;
+    min-height: 40px;
+    gap: 10px;
+    color: var(--muted);
+  }
+  .strip button:hover,
+  .strip svg {
+    color: var(--fg);
+  }
+  .strip .explore {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .explore svg {
+    animation: bounceY 2s ease-in-out infinite;
+  }
+  @keyframes bounceY {
+    50% {
+      translate: 0 5px;
+    }
+  }
+  .app .dock {
+    right: 5.4vw;
+    bottom: 38px;
+    gap: 10px;
+  }
+  .dock button {
+    width: 40px;
+    height: 40px;
+  }
+  .dock button svg {
+    width: 18px;
+  }
+  .dock.homeDock {
+    position: fixed;
+  }
+  .app.dev .dock {
+    position: fixed;
+  }
+  .card,
+  .panel,
+  dialog {
+    border-radius: 16px;
+  }
+  .app .card img {
+    filter: grayscale(1);
+  }
+  .emblem img {
+    width: min(150px, 40vw);
+  }
+  .pro .intro,
+  .dev .intro {
+    width: 100%;
+  }
+  :is(.pro, .dev) .intro h1 {
+    font-size: 60px;
+  }
+  :is(.pro, .dev) .intro br {
+    display: none;
+  }
+  :is(.pro, .dev) .intro br + span {
+    margin: 0;
+  }
+  .app .progress {
+    height: 1px;
+  }
+  .app .page h2 {
+    font-weight: 530;
+  }
+  @media (max-width: 1120px) {
+    .app {
+      --top: 74px;
+      --margin: 5.4vw;
+    }
+    .app .actions .btn {
+      padding: 13px 16px;
+      gap: 9px;
+      font-size: 13px;
+    }
+    .intro {
+      width: 48%;
+    }
+    .app .intro p {
+      max-width: 24em;
+    }
+  }
+  @media (max-width: 800px) {
+    .app {
+      --top: 66px;
+      --margin: 6vw;
+    }
+    .app:not(.pro) #Home {
+      padding: calc(var(--top) + min(78vw, 40svh, 380px)) var(--margin) 108px;
+      min-height: 100svh;
+      display: block;
+    }
+    .stage {
+      top: var(--top);
+      width: 100%;
+      height: min(75vw, 39svh, 370px);
+      right: 0;
+    }
+    .intro {
+      width: 100%;
+      text-align: center;
+    }
+    .eyebrow,
+    .actions {
+      justify-content: center;
+    }
+    .eyebrow {
+      font-size: 10px;
+      gap: 10px;
+    }
+    .eyebrow i,
+    .eyebrow:after {
+      content: "";
+      width: 20px;
+      height: 1px;
+      background: currentColor;
+    }
+    .app .intro h1 {
+      font-size: min(13.45vw, 84px);
+      margin: 15px auto 18px;
+      letter-spacing: -0.078em;
+      line-height: 1.06;
+    }
+    .intro br {
+      display: none;
+    }
+    .app .intro p {
+      font-size: 15px;
+      margin: 0 auto 23px;
+      max-width: 32em;
+    }
+    .actions {
+      gap: 9px;
+    }
+    .app .actions .btn {
+      min-height: 46px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+    .app .talk {
+      padding: 8px 12px;
+      font-size: 12px;
+      gap: 8px;
+    }
+    .logo {
+      font-size: 19px;
+    }
+    .navend {
+      gap: 4px;
+    }
+    .strip,
+    .app .dock {
+      bottom: 21px;
+    }
+    .strip {
+      gap: 16px;
+    }
+    .strip .explore {
+      display: none;
+    }
+    .strip button {
+      font-size: 10px;
+      gap: 6px;
+      letter-spacing: 0;
+    }
+    .dock button {
+      height: 34px;
+      width: 34px;
+    }
+    .app .dock {
+      gap: 6px;
+    }
+    .app.nochar:not(.pro) #Home {
+      padding-top: 30vh;
+    }
+  }
+  @media (max-width: 400px) {
+    .app .actions .btn {
+      padding-inline: 10px;
+      font-size: 12px;
+      gap: 5px;
+    }
+    .strip {
+      gap: 10px;
+    }
+    .strip button {
+      font-size: 9px;
+    }
+    .logo span {
+      display: none;
+    }
+    .dock.homeDock button:first-child {
+      display: none;
+    }
+  }
+}
+@media print {
+  .field,
+  .strip,
+  .stage,
+  .dust {
+    display: none;
+  }
+}
+.dust {
+  mix-blend-mode: difference;
+}
+.app:has(.dust) dialog :is(button, a) {
+  cursor: pointer;
+}
+.app .day,
+.day .card,
+.day .panel {
+  color: var(--fg);
+}
+@media (max-width: 800px) {
+  .app:not(.pro, .nochar) #Home {
+    padding-top: calc(var(--top) + min(86vw, 45svh, 400px));
+  }
+  .stage {
+    height: min(84vw, 44svh, 398px);
+  }
+  .app .intro h1 {
+    word-spacing: 0.05em;
+  }
+  .app .dock {
+    bottom: 16px;
+  }
+  .strip {
+    bottom: 14px;
+  }
+}
+@media (max-width: 355px) {
+  .app .strip .replay {
+    font-size: 0;
+  }
+  .app .actions .btn {
+    padding: 10px 7px;
+  }
+}
+@media print {
+  .intro br {
+    display: none;
+  }
+}
+.app .trace,
+.app .trace .letters {
+  position: relative;
+  display: inline-block;
+  color: var(--fg);
+  background: none;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+.trace canvas {
+  position: absolute;
+  pointer-events: none;
+  left: -60px;
+  top: -60px;
+  max-width: none;
+}
+.day .trace canvas,
+.day .card > img,
+.day .banner {
+  filter: invert();
+}
+.drawn .letters {
+  animation: settle 0.99s both;
+}
+@keyframes settle {
+  0% {
+    opacity: 0.38;
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+.app .page h2 {
+  display: block;
+}
+.app .intro h1 {
+  word-spacing: normal;
+}
+@media (max-width: 800px) {
+  .app .intro h1 {
+    font-size: min(12.6vw, 78px);
+  }
+}
+@media print {
+  .trace canvas {
+    display: none;
+  }
+}
+.sculpture {
+  width: 100%;
+  background: #050505;
+  aspect-ratio: 2.25;
+}
+.day .sculpture {
+  filter: invert();
+}
+.app:not(.still) .actions .btn {
+  position: relative;
+}
+.app:not(.still) .actions .btn:after,
+.app:not(.still) .actions .btn:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--fg);
+  box-shadow: 0 0 5px var(--fg);
+  offset-path: inset(-3px round 40px);
+  animation: orbit 6s linear infinite;
+  pointer-events: none;
+}
+.app:not(.still) .actions .btn:before {
+  animation-delay: -3s;
+  opacity: 0.5;
+}
+@keyframes orbit {
+  to {
+    offset-distance: 100%;
+  }
+}
+@media print {
+  .sculpture {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  .app .page h2 {
+    font-size: clamp(24px, 7.2vw, 38px);
+  }
+  .app .page > .bar {
+    display: block;
+  }
+  .app .intro .trace + .trace {
+    margin-left: 0.12em;
+  }
+}
+@media (min-width: 801px) and (max-height: 740px) {
+  .app:not(.pro) #Home {
+    padding-top: 100px;
+    padding-bottom: 94px;
+  }
+}
+.assembly {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  z-index: 19;
+}
+.day .assembly {
+  filter: invert(1);
+}
+.dividing .dust {
+  visibility: hidden;
+}
+.app:has(.assembly) .page {
+  animation: none;
+}
+@media print {
+  .assembly {
+    display: none;
+  }
+  .app * {
+    opacity: 1 !important;
+  }
+}
+.app:not(.dividing) .assembly {
+  z-index: 9;
+}
+.app .page :focus-within {
+  opacity: 1 !important;
+}
